@@ -146,7 +146,20 @@ export default function Footer() {
 
         {/* Bottom Copyright & Verification Notice */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
-          <p>© {currentYear} NK Constructions. All rights reserved. Thanjavur, Tamil Nadu.</p>
+          <div className="space-y-1 text-center sm:text-left">
+            <p>© {currentYear} NK Constructions. All rights reserved. Thanjavur, Tamil Nadu.</p>
+            <p>
+              Design and development by{" "}
+              <a
+                href="https://tomscope.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-slate-300 hover:text-white transition-colors"
+              >
+                Tom Scope Digital Marketing
+              </a>
+            </p>
+          </div>
           <div className="flex items-center gap-6">
             <span>Civil Engineering</span>
             <span className="w-1 h-1 rounded-full bg-slate-700" />
