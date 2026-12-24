@@ -11,8 +11,7 @@ const port = Number.isInteger(parsedPort) && parsedPort >= 1 && parsedPort <= 65
 
 export const config = {
   port,
-  mongodbUri: process.env.MONGODB_URI?.trim() || "mongodb://127.0.0.1:27017/nk_construction",
-  mongodbDb: process.env.MONGODB_DB?.trim() || "nk_construction",
+  databaseUrl: process.env.DATABASE_URL?.trim() || "mysql://nk:nk@127.0.0.1:3306/nk_construction",
   jwtSecret: process.env.JWT_SECRET?.trim() || "nk_constructions_admin_secret_change_in_production",
   superadminEmail: process.env.SUPERADMIN_EMAIL?.trim() || "superadmin@nkconstructions.com",
   superadminPassword: process.env.SUPERADMIN_PASSWORD?.trim() || "SuperAdmin@123",

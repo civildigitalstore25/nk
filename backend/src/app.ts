@@ -3,7 +3,7 @@ import express from "express";
 import cookieParser from "cookie-parser";
 import { config } from "./config.js";
 import { uploadsDir } from "./uploadsDir.js";
-import { connectToDatabase, getDatabase } from "./db/mongo.js";
+import { connectToDatabase, select } from "./db/mysql.js";
 import { seedDatabase } from "./db/seed.js";
 import authRoutes from "./routes/authRoutes.js";
 import productRoutes from "./routes/productRoutes.js";
@@ -14,6 +14,7 @@ import enquiryRoutes from "./routes/enquiryRoutes.js";
 export const app = express();
 
 app.disable("x-powered-by");
+app.set("trust proxy", 1); // behind Nginx on the VPS
 
 app.use(
   cors({
@@ -47,8 +48,7 @@ let databaseReady: Promise<void> | null = null;
 function ensureDatabase(): Promise<void> {
   if (!databaseReady) {
     databaseReady = connectToDatabase()
-      .then(async (database) => {
-        await database.collection("enquiries").createIndex({ createdAt: -1 });
+      .then(async () => {
         await seedDatabase();
       })
       .catch((error: unknown) => {
@@ -76,7 +76,7 @@ app.use((request, response, next) => {
 
 app.get("/api/health", async (_request, response) => {
   try {
-    await getDatabase().command({ ping: 1 });
+    await select("SELECT 1");
     response.json({ status: "ok", database: "connected" });
   } catch (error) {
     console.error("Health check failed:", error);

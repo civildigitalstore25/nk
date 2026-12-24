@@ -1,15 +1,15 @@
 import { app } from "./app.js";
 import { config } from "./config.js";
-import { closeDatabase, connectToDatabase } from "./db/mongo.js";
+import { closeDatabase, connectToDatabase } from "./db/mysql.js";
 import { seedDatabase } from "./db/seed.js";
 
 async function start(): Promise<void> {
   try {
     await connectToDatabase();
-    console.log(`[Database] Connected to MongoDB: ${config.mongodbDb}`);
+    console.log("[Database] Connected to MySQL");
     await seedDatabase();
   } catch (error) {
-    console.warn("[Database] MongoDB is not connected yet. Check MONGODB_URI in .env.local.", error);
+    console.warn("[Database] MySQL is not connected yet. Check DATABASE_URL in .env.local.", error);
   }
 
   const server = app.listen(config.port, () => {
