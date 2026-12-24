@@ -1,5 +1,5 @@
 import type { Request, Response } from "express";
-import { getDatabase } from "../db/mongo.js";
+import { execute } from "../db/mysql.js";
 
 const SERVICES = [
   "Renovation",
@@ -61,16 +61,10 @@ export async function createEnquiry(request: Request, response: Response): Promi
     return;
   }
 
-  const enquiry = {
-    fullName,
-    phone,
-    email,
-    serviceRequired,
-    projectLocation,
-    message,
-    createdAt: new Date(),
-  };
-
-  const result = await getDatabase().collection("enquiries").insertOne(enquiry);
-  response.status(201).json({ id: result.insertedId, message: "Enquiry received." });
+  const result = await execute(
+    `INSERT INTO enquiries (full_name, phone, email, service_required, project_location, message)
+     VALUES (?, ?, ?, ?, ?, ?)`,
+    [fullName, phone, email, serviceRequired, projectLocation, message]
+  );
+  response.status(201).json({ id: String(result.insertId), message: "Enquiry received." });
 }
