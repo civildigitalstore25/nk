@@ -12,7 +12,8 @@ async function start(): Promise<void> {
     console.warn("[Database] MySQL is not connected yet. Check DATABASE_URL in .env.local.", error);
   }
 
-  const server = app.listen(config.port, () => {
+  const host = process.env.HOST?.trim() || "127.0.0.1"; // only reachable through Nginx
+  const server = app.listen(config.port, host, () => {
     console.log(`[Server] NK Constructions API listening on http://localhost:${config.port}`);
   });
 
